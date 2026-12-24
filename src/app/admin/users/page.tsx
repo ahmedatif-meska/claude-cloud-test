@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AddUserButton } from "@/components/add-user";
 import { PageHeader } from "@/components/shell";
 import { UsersTable } from "@/components/users-table";
 import { requireAdmin } from "@/lib/auth";
@@ -11,10 +12,12 @@ export default async function UsersPage() {
   const users = await getProfiles();
   return (
     <>
-      <PageHeader title="Users" />
+      <PageHeader title="Users">
+        <AddUserButton />
+      </PageHeader>
       <p className="mb-4 max-w-prose text-sm text-muted">
-        People create their own account on the sign-up page. They can use the CRM once you give them
-        access here.
+        Add people here and send them their sign-in details. Anyone who signs up on their own has no
+        access until you give it.
       </p>
       <UsersTable users={users} viewerId={viewer.id} />
     </>
