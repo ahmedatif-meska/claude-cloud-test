@@ -22,6 +22,10 @@ The Supabase URL and publishable key are already in `.env`. To use another proje
 
 Open http://localhost:3000 and create an account. **The first account becomes the admin.** Everyone after that waits until an admin gives them access in Admin panel > Users.
 
+## Deploy on Vercel
+
+Import the repository at https://vercel.com/new and deploy. No environment variables are needed. `vercel.json` runs the server code in Dublin, next to the database. Then set the live address in Supabase as described below.
+
 ## Supabase setup
 
 The schema is in `supabase/migrations`. To apply it to a project:
