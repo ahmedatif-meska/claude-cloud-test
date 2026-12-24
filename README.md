@@ -15,9 +15,10 @@ Needs Node.js 20.9 or later.
 
 ```bash
 npm install
-cp .env.example .env.local   # then fill in the Supabase URL and publishable key
 npm run dev
 ```
+
+The Supabase URL and publishable key are already in `.env`. To use another project, put your own values in `.env.local`, which overrides it and stays out of git.
 
 Open http://localhost:3000 and create an account. **The first account becomes the admin.** Everyone after that waits until an admin gives them access in Admin panel > Users.
 
