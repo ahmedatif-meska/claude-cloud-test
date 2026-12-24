@@ -47,6 +47,9 @@ export function Shell({
               {dark ? "Go to my CRM" : "Go to admin panel"}
             </Link>
           )}
+          <Link href="/account" className={`block ${quiet}`}>
+            Change password
+          </Link>
           <form action={signOut}>
             <button className={quiet}>Sign out</button>
           </form>

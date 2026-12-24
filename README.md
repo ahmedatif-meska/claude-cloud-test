@@ -7,7 +7,7 @@ A basic CRM for Meska: leads and deals, with a user panel and an admin panel. Bu
 | Overview | Own totals | Team totals and a breakdown by person |
 | Leads | Own leads: add, edit, search, convert to a deal | Everyone's leads, with reassignment |
 | Deals | Own deals on a drag-and-drop board | Everyone's deals, with reassignment |
-| Users | | Give or remove access, change roles |
+| Users | | Add users, give or remove access, change roles |
 
 ## Run it
 
@@ -20,7 +20,7 @@ npm run dev
 
 The Supabase URL and publishable key are already in `.env`. To use another project, put your own values in `.env.local`, which overrides it and stays out of git.
 
-Open http://localhost:3000 and create an account. **The first account becomes the admin.** Everyone after that waits until an admin gives them access in Admin panel > Users.
+Open http://localhost:3000 and create an account. **The first account becomes the admin.** After that, admins add people in Admin panel > Users. Anyone who signs up on their own waits there until an admin gives them access.
 
 ## Deploy on Vercel
 
@@ -33,6 +33,7 @@ The schema is in `supabase/migrations`. To apply it to a project:
 ```bash
 npx supabase link --project-ref <ref>
 npx supabase db push
+npx supabase functions deploy create-user
 ```
 
 In the Supabase dashboard, under Authentication:
@@ -42,7 +43,7 @@ In the Supabase dashboard, under Authentication:
 
 ## Access rules
 
-The database enforces who sees what with row level security, so the rules hold for direct API calls too. The app uses only the publishable key. The rules are tested in `supabase/tests`:
+The database enforces who sees what with row level security, so the rules hold for direct API calls too. The app uses only the publishable key. The `create-user` Edge Function, which adds accounts for admins, uses the secret key that Supabase provides to it. The rules are tested in `supabase/tests`:
 
 ```bash
 npx supabase start

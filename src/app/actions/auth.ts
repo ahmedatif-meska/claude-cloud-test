@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import type { FormState } from "@/components/action-form";
 
@@ -62,4 +63,32 @@ export async function signOut() {
   const supabase = await createClient();
   await supabase.auth.signOut({ scope: "local" });
   redirect("/login");
+}
+
+const passwordFields = z
+  .object({
+    current: z.string().min(1, "Enter your current password."),
+    password: z.string().min(8, "Use at least 8 characters for the new password."),
+    repeat: z.string(),
+  })
+  .refine((fields) => fields.password === fields.repeat, "The new passwords don't match.");
+
+export async function changePassword(_: FormState, form: FormData): Promise<FormState> {
+  const viewer = await requireUser();
+  const parsed = passwordFields.safeParse(Object.fromEntries(form));
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
+
+  const supabase = await createClient();
+  const { error: signInError } = await supabase.auth.signInWithPassword({
+    email: viewer.email,
+    password: parsed.data.current,
+  });
+  if (signInError?.code === "invalid_credentials") {
+    return { error: "Your current password isn't right." };
+  }
+  if (signInError) return { error: signInError.message };
+
+  const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
+  if (error) return { error: error.message };
+  return { ok: true, message: "Password changed" };
 }
